@@ -4,7 +4,7 @@
     <div class="col-8 offset-2">
 
     <h3 >Edit your listings</h3>
-    <form method="post"   action="/listings/<%=listing._id %>?_method=put"  novalidate class="needs-validation">
+    <form method="post"   action="/listings/<%=listing._id %>?_method=put"  novalidate class="needs-validation" enctype="multipart/form-data">
           <div class="mb-3">
         <label for="title" class="form-label"> Title</label>
         <input name="listing[title]"  value="<%= listing.title%>"type="text" class="form-control" required>
@@ -16,8 +16,8 @@
          <div class="invalid-feedback">Description should be valid</div>
         </div>
      <div class="mb-3">
-  <label for="image" class="form-label">Image</label>
-  <input name="listing[image][url]" value="<%= listing.image.url %>" type="text" class="form-control" required>
+  <label for="image" class="form-label">Upload New Image</label>
+  <input name="listing[image]" type="file" class="form-control" >
   <input type="hidden" name="listing[image][filename]" value="<%= listing.image.filename %>">
   <div class="invalid-feedback">Image link should be valid</div>
 </div>

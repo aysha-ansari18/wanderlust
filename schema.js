@@ -7,7 +7,7 @@ module.exports.listingSchema =Joi.object({
    image: Joi.object({
       url: Joi.string().allow("", null),
       filename: Joi.string().allow("",null) // optional, allow empty string if not used
-    }).required(),
+    }),
          price :Joi.number().required().min(0),
          location:Joi.string().required(),
          country:Joi.string().required(),
